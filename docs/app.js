@@ -117,9 +117,9 @@ $('#random').onclick = () => {
 
 function fieldInput([key, title]) {
   const label = document.createElement('label')
-  const input = document.createElement('textarea')
+  const input = document.createElement('input')
+  input.type = 'text'
   input.name = key
-  input.rows = 1
   input.required = true
   input.maxLength = 240
   input.placeholder = current.values[key]
@@ -146,7 +146,7 @@ $('#close').onclick = $('#cancel').onclick = () => dialog.close()
 $('#clear').onclick = () => {
   if ($('#clear').textContent === '恢复填写') return edit()
   form.reset()
-  for (const input of form.querySelectorAll('textarea')) input.setCustomValidity('')
+  for (const input of form.querySelectorAll('input')) input.setCustomValidity('')
   $('#clear').textContent = '恢复填写'
   form.elements.major_decision.focus()
 }

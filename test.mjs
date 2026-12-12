@@ -1,6 +1,18 @@
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import {examples, original, generate, fields, fieldsFor, template, paragraphs, makePrompt, makeTopicPrompt} from './docs/text.js'
 import {presets} from './docs/presets.js'
+
+// A duplicate SVG symbol ID once intercepted the editor's close handler.
+const html = readFileSync(new URL('./docs/index.html', import.meta.url), 'utf8')
+const ids = new Set()
+for (const [, id] of html.matchAll(/\sid="([^"]+)"/g)) {
+  assert.ok(!ids.has(id), 'Duplicate HTML id: ' + id)
+  ids.add(id)
+}
+for (const [, id] of html.matchAll(/<use href="#([^"]+)"/g)) {
+  assert.ok(ids.has(id), 'Missing SVG symbol: ' + id)
+}
 
 assert.equal(fields.length, 11)
 const topic = '程序员、带薪摸鱼\n被 AI 提拔成了组长'

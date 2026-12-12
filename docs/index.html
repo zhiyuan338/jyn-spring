@@ -14,7 +14,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
  <symbol id="dice" viewBox="0 0 24 24"><g transform="rotate(-13 12 12)"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path stroke-width="2.8" d="M8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1"/></g></symbol>
  <symbol id="edit" viewBox="0 0 24 24"><path d="M13 4H6q-3 0-3 3v11q0 3 3 3h11q3 0 3-3v-6M9 15l1-4 9-9 3 3-9 9-4 1Zm8-11 3 3"/></symbol>
- <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
  <symbol id="duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h1"/></symbol>
  <symbol id="spark" viewBox="0 0 34 40"><path fill="var(--yellow)" d="M17 2Q19 17 32 20Q19 21 17 38Q14 22 2 20Q15 17 17 2Z" stroke-width="3"/></symbol>
 </svg>
@@ -61,19 +61,17 @@
   </section>
  </div>
  <section class="card prompt" aria-labelledby="prompt-title">
-  <div>
-   <div class="prompt-head">
-    <h2 id="prompt-title">感觉还不太满意？</h2>
-    <div class="prompt-modes" role="group" aria-label="提示词类型">
-     <button id="rewrite-mode" aria-pressed="true">改写当前文案</button>
-     <button id="topic-mode" aria-pressed="false">自定义主题</button>
-    </div>
+  <div class="prompt-head">
+   <h2 id="prompt-title"><svg class="icon" viewBox="0 0 28 28" aria-hidden="true"><path fill="#8ab4f8" d="M11 4Q12 14 21 16Q12 17 11 26Q9 17 1 16Q9 14 11 4Z"/><path fill="#fbbc04" d="M22 1Q23 6 27 7Q23 8 22 13Q21 8 17 7Q21 6 22 1Z"/></svg>感觉还不太满意？</h2>
+   <div class="prompt-modes" role="group" aria-label="提示词类型">
+    <button id="rewrite-mode" aria-pressed="true">改写当前文案</button>
+    <button id="topic-mode" aria-pressed="false">自定义主题</button>
    </div>
-   <p id="rewrite-help">把提示词和当前文案一起复制到 ChatGPT、Gemini 或其他 AI 聊天软件，让它再写一版。</p>
-   <div id="topic-options" hidden>
-    <p id="topic-help">填好关键词，再复制提示词给 AI 按模板创作。留空时，AI 会先问你想写什么。</p>
-    <textarea id="keywords" rows="1" aria-label="主题关键词" aria-describedby="topic-help" placeholder="在这里填入你想写的关键词"></textarea>
-   </div>
+  </div>
+  <p id="rewrite-help">复制提示词和当前文案，发给 ChatGPT、Gemini 或其他 AI 聊天软件，让它再写一版。</p>
+  <div id="topic-options" hidden>
+   <p id="topic-help">填好关键词，再复制提示词给 AI 按模板创作。留空时，AI 会先问你想写什么。</p>
+   <textarea id="keywords" rows="1" aria-label="主题关键词" aria-describedby="topic-help" placeholder="在这里填入你想写的关键词"></textarea>
   </div>
   <div class="prompt-actions">
    <button id="toggle-prompt" aria-expanded="false" aria-controls="prompt-text"><span>查看提示词</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -86,7 +84,7 @@
 <dialog aria-labelledby="edit-title">
  <form>
   <div class="bar"><h2 id="edit-title"><svg class="icon"><use href="#edit"/></svg>自定义填写</h2>
-   <button type="button" aria-label="关闭" id="close"><svg class="icon"><use href="#close"/></svg></button>
+   <button type="button" aria-label="关闭" id="close"><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg></button>
   </div>
   <div id="inputs"></div>
   <div class="form-actions">
@@ -99,7 +97,7 @@
 <dialog id="image-dialog" aria-labelledby="image-title">
  <div class="image-panel">
   <div class="bar"><h2 id="image-title">保存图片</h2>
-   <button id="dismiss" aria-label="关闭图片"><svg class="icon"><use href="#close"/></svg></button>
+   <button id="dismiss" aria-label="关闭图片"><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg></button>
   </div>
   <div class="image-scroll"><img id="card-image" alt="生成的定型文图片"></div>
   <div class="form-actions"><span>也可长按或右键保存</span><a class="raised primary" id="download">下载 PNG</a></div>
