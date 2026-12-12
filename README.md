@@ -16,4 +16,8 @@
 uv run --no-project python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-运行 `node test.mjs` 检查生成逻辑。GitHub Pages 从 `main` 分支的 `docs/` 目录发布。
+运行 `node test.mjs` 检查生成逻辑。
+
+## 自动部署
+
+每次推送到 `main`，[GitHub Actions](.github/workflows/pages.yml) 会先运行测试，通过后再将 `docs/` 发布到 GitHub Pages。也可以在 Actions 页面选择 `main` 手动运行。
