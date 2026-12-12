@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8fafd">
+<title>琴春 Jyn Spring 定型文生成器</title>
+<meta name="description" content="从入职、辞职、留任到绝不退游，挑一篇反串范例，改写、复制或保存你的四段式定型文。">
+<link rel="icon" href="./spring.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+ <symbol id="dice" viewBox="0 0 24 24"><g transform="rotate(-13 12 12)"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path stroke-width="2.8" d="M8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1"/></g></symbol>
+ <symbol id="edit" viewBox="0 0 24 24"><path d="M13 4H6q-3 0-3 3v11q0 3 3 3h11q3 0 3-3v-6M9 15l1-4 9-9 3 3-9 9-4 1Zm8-11 3 3"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h1"/></symbol>
+ <symbol id="spark" viewBox="0 0 34 40"><path fill="var(--yellow)" d="M17 2Q19 17 32 20Q19 21 17 38Q14 22 2 20Q15 17 17 2Z" stroke-width="3"/></symbol>
+</svg>
+<main>
+ <header>
+  <h1>
+   <svg class="rays" viewBox="0 0 60 68" aria-hidden="true"><path d="M50 32Q32 6 39 4Q47 0 50 32ZM37 42Q6 34 10 26Q15 20 37 42ZM33 53Q2 69 3 60Q2 54 33 53Z"/></svg>
+   <svg class="swipe" viewBox="0 0 450 44" preserveAspectRatio="none" aria-hidden="true"><path d="M2 21Q180-1 433 6L426 10L448 14L436 18L445 24Q272 14 9 39L17 33L1 34Z M91 42Q245 16 403 29Z"/></svg>
+   <span>琴春 <b>Jyn <span class="brand-blue">S</span><span class="brand-red">p</span><span class="brand-yellow">r</span><span class="brand-blue">i</span><span class="brand-green">n</span><span class="brand-red">g</span></b></span>
+   <svg class="stars icon" viewBox="0 0 68 71" aria-hidden="true"><use href="#spark" x="0" y="0" width="46" height="54"/><use href="#spark" x="38" y="36" width="29" height="34"/></svg>
+   <small>定型文生成器</small>
+  </h1>
+ </header>
+
+ <div class="workspace">
+  <aside class="card library" aria-label="参考范例">
+   <div class="bar">
+    <h2><svg class="icon" viewBox="0 0 28 28"><path fill="#f6aea8" d="M14 7Q9 3 2 5v17q6-2 12 2 5-4 12-2V5Q20 3 14 7Z"/><path d="M14 7v17M6 10q2-.2 4 1m8 0q2-1.2 4-1"/></svg>参考范例</h2>
+    <button id="picker" aria-expanded="false" aria-controls="choices"><span></span><svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button class="raised random" id="random"><svg class="icon"><use href="#dice"/></svg>随机抽取</button>
+   </div>
+   <div id="choices">
+    <div id="pinned"></div>
+    <div id="items"></div>
+    <nav aria-label="范例分页"></nav>
+   </div>
+  </aside>
+  <section class="card preview" aria-labelledby="result">
+   <div class="mascot" aria-hidden="true">
+    <img src="./spring.svg" alt="">
+    <i>祝福！</i>
+    <svg class="icon"><use href="#spark"/></svg>
+   </div>
+   <div class="bar">
+    <h2 id="result"><svg class="icon" viewBox="0 0 28 28"><path fill="#81c995" d="M5 18C6 5 17 2 26 3L21 12l-6 1 3 2q-4 6-13 6Z"/><path d="m2 25 14-14m-4 14h13"/></svg>定型文预览</h2>
+    <button id="custom" aria-haspopup="dialog"><svg class="icon"><use href="#edit"/></svg>自定义填写</button>
+   </div>
+   <article></article>
+   <div class="meta"><span><svg class="icon" viewBox="0 0 24 24"><path d="M9 13V7a2 2 0 0 1 4 0v5-1a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v3q0 6-6 6h-1q-4 0-6-3l-4-5q-1-3 2-3l3 2M4 8H2m4-4L4 2m7 0V1m5 3 2-2"/></svg>点击蓝色文字即可修改</span><span id="count"></span></div>
+   <div class="actions">
+    <button id="save" class="raised"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 19 5-5 3 3 5-6 4 5"/></svg>保存图片</button>
+    <button id="copy" class="raised"><svg class="icon" aria-hidden="true"><use href="#duplicate"/></svg><span aria-live="polite">复制全文</span></button>
+   </div>
+  </section>
+ </div>
+ <section class="card prompt" aria-labelledby="prompt-title">
+  <div>
+   <div class="prompt-head">
+    <h2 id="prompt-title">感觉还不太满意？</h2>
+    <div class="prompt-modes" role="group" aria-label="提示词类型">
+     <button id="rewrite-mode" aria-pressed="true">改写当前文案</button>
+     <button id="topic-mode" aria-pressed="false">自定义主题</button>
+    </div>
+   </div>
+   <p id="rewrite-help">把提示词和当前文案一起复制到 ChatGPT、Gemini 或其他 AI 聊天软件，让它再写一版。</p>
+   <div id="topic-options" hidden>
+    <p id="topic-help">填好关键词，再复制提示词给 AI 按模板创作。留空时，AI 会先问你想写什么。</p>
+    <textarea id="keywords" rows="1" aria-label="主题关键词" aria-describedby="topic-help" placeholder="在这里填入你想写的关键词"></textarea>
+   </div>
+  </div>
+  <div class="prompt-actions">
+   <button id="toggle-prompt" aria-expanded="false" aria-controls="prompt-text"><span>查看提示词</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+   <button class="raised" id="copy-prompt"><svg class="icon" aria-hidden="true"><use href="#duplicate"/></svg><span aria-live="polite">复制提示词</span></button>
+  </div>
+  <div id="prompt-text" hidden></div>
+ </section>
+ <footer>纯属玩梗，请勿当真</footer>
+</main>
+<dialog aria-labelledby="edit-title">
+ <form>
+  <div class="bar"><h2 id="edit-title"><svg class="icon"><use href="#edit"/></svg>自定义填写</h2>
+   <button type="button" aria-label="关闭" id="close"><svg class="icon"><use href="#close"/></svg></button>
+  </div>
+  <div id="inputs"></div>
+  <div class="form-actions">
+   <button type="button" id="clear">清空填写</button>
+   <button type="button" id="cancel">取消</button>
+   <button class="raised primary">生成定型文</button>
+  </div>
+ </form>
+</dialog>
+<dialog id="image-dialog" aria-labelledby="image-title">
+ <div class="image-panel">
+  <div class="bar"><h2 id="image-title">保存图片</h2>
+   <button id="dismiss" aria-label="关闭图片"><svg class="icon"><use href="#close"/></svg></button>
+  </div>
+  <div class="image-scroll"><img id="card-image" alt="生成的定型文图片"></div>
+  <div class="form-actions"><span>也可长按或右键保存</span><a class="raised primary" id="download">下载 PNG</a></div>
+ </div>
+</dialog>
+<div role="status" id="status"></div>
+</body>
+</html>
